@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>BookHaven</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}" class="logo">BookHaven</a>
+        <a href="/admin" class="btn-admin">Панель управления</a>
+    </nav>
+    <div class="container">
+        <h1>Каталог книг</h1>
+        <div class="grid">
+            {% for book in books %}
+            <div class="card">
+                <div class="card-image">
+                    {% if book.cover_image %}
+                        <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+                    {% else %}
+                        <div class="no-image">Нет обложки</div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <span class="author">{{ book.author.name }}</span>
+                        <span class="price">${{ book.price }}</span>
+                    </div>
+                    <h2><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a></h2>
+                    <div class="genres">
+                        {% for genre in book.genres.all %}
+                            <span class="tag">{{ genre.name }}</span>
+                        {% endfor %}
+                    </div>
+                    <p class="desc">{{ book.description|truncatewords:20 }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

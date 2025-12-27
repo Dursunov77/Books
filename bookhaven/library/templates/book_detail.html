@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ book.title }} | BookHaven</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}" class="logo">← Назад в каталог</a>
+        <a href="/admin" class="btn-admin">Панель управления</a>
+    </nav>
+    <div class="container detail-container">
+        <div class="detail-image">
+             {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+            {% else %}
+                <div class="no-image large">Нет обложки</div>
+            {% endif %}
+        </div>
+        <div class="detail-info">
+             <h1>{{ book.title }}</h1>
+             <p class="detail-author">Автор: <span>{{ book.author.name }}</span></p>
+             <div class="genres">
+                {% for genre in book.genres.all %}
+                    <span class="tag">{{ genre.name }}</span>
+                {% endfor %}
+            </div>
+            <p class="detail-price">${{ book.price }}</p>
+            <div class="detail-description">
+                <h3>Описание</h3>
+                {{ book.description|linebreaks }}
+            </div>
+             <p class="detail-date">Добавлено: {{ book.created_at|date:"d E Y" }}</p>
+        </div>
+    </div>
+</body>
+</html>
